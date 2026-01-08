@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login • Student Progress Manager</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="auth-card card">
+    <h1>Student Progress Manager</h1>
+    <p class="muted">Sign in or register to manage students. (Demo only)</p>
+
+    <form id="login-form">
+      <label>Username
+        <input type="text" id="auth-username" required />
+      </label>
+      <label>Password
+        <input type="password" id="auth-password" required />
+      </label>
+      <div class="row">
+        <button type="submit" class="btn primary">Login</button>
+        <button type="button" id="register-btn" class="btn">Register</button>
+      </div>
+    </form>
+
+    <div style="margin-top:12px;" class="small-muted">
+      Demo account: <strong>demo</strong> / <strong>demo123</strong>
+    </div>
+    <div style="margin-top:8px;" class="small-muted">
+      Note: This demo stores credentials in localStorage using a simple SHA-256 hash. Do not use real passwords.
+    </div>
+  </main>
+
+  <script src="auth.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('login-form');
+      const userInput = document.getElementById('auth-username');
+      const passInput = document.getElementById('auth-password');
+      const regBtn = document.getElementById('register-btn');
+
+      // Ensure demo user exists
+      (async () => {
+        const users = await authGetUsers();
+        if (!users['demo']) {
+          const hash = await authHash('demo123');
+          users['demo'] = hash;
+          authSaveUsers(users);
+        }
+      })();
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const username = userInput.value.trim();
+        const password = passInput.value;
+        if (!username || !password) return alert('Provide username and password.');
+        try {
+          const ok = await authLogin(username, password);
+          if (ok) {
+            window.location.href = 'index.html';
+          } else {
+            alert('Invalid username or password.');
+          }
+        } catch (err) {
+          console.error(err);
+          alert('Login error: ' + err.message);
+        }
+      });
+
+      regBtn.addEventListener('click', async () => {
+        const username = userInput.value.trim();
+        const password = passInput.value;
+        if (!username || !password) return alert('Provide username and password to register.');
+        try {
+          const result = await authRegister(username, password);
+          if (result) {
+            alert('Registered and logged in as ' + username);
+            window.location.href = 'index.html';
+          }
+        } catch (err) {
+          alert(err.message || 'Registration failed.');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

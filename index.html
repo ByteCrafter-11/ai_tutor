@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Student Progress Manager</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="header-row">
+      <div>
+        <h1>Student Progress Manager</h1>
+        <p class="muted" id="header-sub">Manage students, view timetable and generate AI-assisted reports.</p>
+      </div>
+      <div class="header-actions">
+        <span class="small-muted" id="logged-user"></span>
+        <button id="logout-btn" class="btn">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="left">
+      <div class="card">
+        <h2>Add Student</h2>
+        <form id="add-student-form">
+          <label>
+            Name
+            <input type="text" id="student-name" required />
+          </label>
+          <label>
+            Class
+            <input type="text" id="student-class" required />
+          </label>
+          <label>
+            Subject (comma-separated sample subjects)
+            <input type="text" id="student-subjects" placeholder="Math, English, Science" />
+          </label>
+          <button type="submit" class="btn">Add / Update Student</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Students</h2>
+        <div id="students-list" class="list"></div>
+      </div>
+
+      <div class="card">
+        <h2>Selected Student</h2>
+        <div id="selected-student">
+          <p class="muted">No student selected</p>
+        </div>
+      </div>
+    </section>
+
+    <aside class="right">
+      <div class="card timetable">
+        <h2>Timetable</h2>
+        <div id="timetable-box">
+          <table>
+            <thead>
+              <tr><th>Time</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th></tr>
+            </thead>
+            <tbody id="timetable-body">
+              <!-- Filled by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card progress">
+        <h2>Progress / Grades</h2>
+        <div id="grades-area" class="list muted">Select a student to view or edit grades.</div>
+        <div id="grade-editor" style="display:none">
+          <label>Subject
+            <input type="text" id="grade-subject" />
+          </label>
+          <label>Grade
+            <input type="text" id="grade-value" />
+          </label>
+          <div class="row">
+            <button id="add-grade" class="btn small">Add / Update Grade</button>
+            <button id="clear-grades" class="btn small danger">Clear Grades</button>
+          </div>
+        </div>
+
+        <div class="chart-wrap" id="chart-wrap" style="display:none; margin-top:12px">
+          <h3>Grades Chart</h3>
+          <canvas id="grades-chart" width="360" height="200"></canvas>
+          <div class="row" style="margin-top:8px">
+            <button id="download-chart" class="btn">Download Chart (PNG)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card ai-report">
+        <h2>AI-assisted Report</h2>
+        <label>Custom teacher notes (optional)
+          <textarea id="teacher-notes" rows="3" placeholder="Observations, behaviour, goals..."></textarea>
+        </label>
+
+        <div class="row">
+          <button id="generate-report" class="btn primary">Generate Report (AI)</button>
+          <button id="generate-local" class="btn">Generate Locally</button>
+        </div>
+
+        <h3>Generated Report</h3>
+        <pre id="report-output" class="report muted">No report yet.</pre>
+
+        <div class="row" style="margin-top:8px">
+          <button id="download-pdf" class="btn">Download Report (PDF)</button>
+          <button id="download-txt" class="btn">Download Report (TXT)</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <small>Local demo • Data stored in browser localStorage • Backend AI optional</small>
+  </footer>
+
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
+
+  <script src="auth.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
